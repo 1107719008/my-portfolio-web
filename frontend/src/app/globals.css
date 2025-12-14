@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  /* Soft Smooth White Bright Palette */
+  --background: #ffffff;
+  --foreground: #1e293b;
+  /* Slate 800 - high contrast for text */
+
+  --primary: #3b82f6;
+  /* Blue 500 - crisp accent */
+  --secondary: #64748b;
+  /* Slate 500 - soft secondary text */
+  --accent: #f43f5e;
+  /* Rose 500 - vibrant highlights */
+
+  --card-bg: rgba(255, 255, 255, 0.8);
+  /* White with opacity */
+  --card-border: rgba(226, 232, 240, 0.6);
+  /* Slate 200 */
+
+  --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --animate-fade-in: fade-in 0.8s ease-out forwards;
+  --animate-slide-up: slide-up 0.8s ease-out forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  /* Subtle, soft light gradient */
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(244, 63, 94, 0.03) 0%, transparent 40%);
+}
+
+/* Glassmorphism Utility - Light Mode */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Scrollbar - Minimalist Light */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  /* Slate 300 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+  /* Slate 400 */
+}
